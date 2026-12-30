@@ -27,15 +27,15 @@ pipeline {
             agent {
                 docker {
                     image 'node:20-alpine'
-                    reuseNode True
+                    reuseNode true
                 }
-                steps {
-                    dir('bugtracker-frontend'){
-                        sh '''
+            }
+            steps {
+                dir('bugtracker-frontend') {
+                    sh '''
                         npm ci
-                        npm test
-                        '''
-                    }
+                        npm test -- --runInBand
+                    '''
                 }
             }
         }
