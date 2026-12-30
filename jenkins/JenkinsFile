@@ -22,5 +22,22 @@ pipeline {
                 }
             }
         }
+
+        stage ('Unit Tests - Frontend') {
+            agent {
+                docker {
+                    image 'node:20-alpine'
+                    reuseNode True
+                }
+                steps {
+                    dir('bugtracker-frontend'){
+                        sh '''
+                        npm ci
+                        npm test
+                        '''
+                    }
+                }
+            }
+        }
     }
 }
