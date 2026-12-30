@@ -111,6 +111,7 @@ export default function CommentSection({
                 <span className="font-medium">{comment.author}</span>
                 <span className="text-sm text-gray-500">
                   {new Date(comment.createdAt).toLocaleString("en-US", {
+                    timeZone: "UTC",
                     dateStyle: "short",
                     timeStyle: "medium",
                   })}
