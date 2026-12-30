@@ -11,7 +11,14 @@ pipeline {
             }
             steps {
                 dir('bugtracker-backend') {
-                   sh 'go test -v ./...'
+                   // The Docker agent does not provide a writable HOME directory.
+                   // Keep Go's build and module caches in the Jenkins workspace instead.
+                   sh '''
+                       mkdir -p .jenkins-cache/go-build .jenkins-cache/go-mod
+                       GOCACHE="$PWD/.jenkins-cache/go-build" \\
+                       GOMODCACHE="$PWD/.jenkins-cache/go-mod" \\
+                       go test -v ./...
+                   '''
                 }
             }
         }

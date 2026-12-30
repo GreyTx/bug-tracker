@@ -1,4 +1,7 @@
 # Ignore data directory
 data/ 
 # Ignore database file
-*.db 
+*.db
+
+# Jenkins workspace-local Go caches
+.jenkins-cache/
